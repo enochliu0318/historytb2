@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第二季讲义 · 历史时间线</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600;700&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  /* ══════ PRINT BUTTON (screen only) ══════ */
+  .print-btn {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    z-index: 999;
+    background: #1a1208;
+    color: #f5efe0;
+    border: none;
+    border-radius: 4px;
+    padding: 11px 22px;
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(26,18,8,0.3);
+    transition: background 0.2s, transform 0.15s;
+  }
+  .print-btn:hover { background: #8b3a2a; transform: translateY(-2px); }
+  @media print { .print-btn { display: none !important; } }
+
+  /* ══════ PRINT STYLES ══════ */
+  @media print {
+    @page {
+      size: A4 portrait;
+      margin: 16mm 15mm 16mm 15mm;
+    }
+
+    /* Force color output */
+    *, *::before, *::after {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+      color-adjust: exact !important;
+      animation: none !important;
+      transition: none !important;
+    }
+
+    html, body {
+      background: #f5efe0 !important;
+      font-size: 9pt;
+      width: 100%;
+    }
+
+    /* Kill fixed texture overlay */
+    body::before { display: none !important; }
+
+    .header, .legend { display: none !important; }
+
+    .timeline-wrapper {
+      max-width: 100%;
+      padding: 0 16px 16px;
+    }
+    /* Adjust spine position for narrower date column */
+    .timeline-wrapper::before {
+      left: calc(16px + 96px);
+    }
+
+    /* Dynasty headers: never orphaned, no forced page breaks */
+    .dynasty-header {
+      page-break-after: avoid;
+      break-after: avoid;
+      page-break-before: auto;
+      break-before: auto;
+      margin: 16px 0 4px;
+    }
+
+    .dynasty-label { width: 96px; }
+    .dynasty-name  { font-size: 9.5pt; }
+    .dynasty-years { font-size: 7pt; }
+    .dynasty-event-label { font-size: 7pt; padding: 2px 6px; }
+
+    /* Lectures: never split across pages */
+    .lecture {
+      page-break-inside: avoid;
+      break-inside: avoid;
+      margin: 8px 0;
+    }
+    .lecture-date  { width: 96px; padding-right: 14px; padding-top: 7px; }
+    .lecture-year  { font-size: 7.5pt; }
+    .lecture-pg    { font-size: 6.5pt; }
+
+    .lecture-node  { margin-top: 10px; width: 10px; height: 10px; }
+
+    .lecture-card {
+      margin-left: 12px;
+      padding: 8px 12px;
+      background: rgba(255,255,255,0.65) !important;
+      border: 1px solid rgba(26,18,8,0.13) !important;
+      box-shadow: none !important;
+      transform: none !important;
+    }
+
+    .lecture-num   { font-size: 7pt; }
+    .lecture-title { font-size: 10.5pt; }
+    .tags          { gap: 3px; margin-top: 5px; }
+    .tag           { font-size: 6.5pt; padding: 1px 5px; }
+
+    /* Milestones */
+    .milestone {
+      page-break-inside: avoid;
+      break-inside: avoid;
+      margin: 3px 0 3px;
+    }
+    .milestone-spacer { width: 96px; }
+    .milestone-text   { font-size: 7pt; padding-left: 8px; }
+    .milestone-diamond { width: 7px; height: 7px; }
+
+    .footer {
+      font-size: 7pt;
+      padding: 10px 16px;
+      margin-top: 6px;
+    }
+  }
+</style>
+<style>
+  :root {
+    --ink: #1a1208;
+    --parchment: #f5efe0;
+    --parchment-dark: #e8dfc8;
+    --cinnabar: #c0392b;
+    --cinnabar-light: #e74c3c;
+    --jade: #2d6a4f;
+    --jade-light: #40916c;
+    --gold: #b8860b;
+    --gold-light: #d4a017;
+    --indigo: #2c3e7a;
+    --indigo-light: #3d54a8;
+    --bronze: #8b6914;
+    --smoke: rgba(26,18,8,0.06);
+    --line-color: rgba(26,18,8,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--parchment);
+    font-family: 'Noto Sans SC', sans-serif;
+    color: var(--ink);
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* Paper texture overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 31px, rgba(139,105,20,0.04) 31px, rgba(139,105,20,0.04) 32px),
+      repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(139,105,20,0.03) 39px, rgba(139,105,20,0.03) 40px);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    padding: 60px 40px 40px;
+    position: relative;
+  }
+
+  .header::after {
+    content: '';
+    display: block;
+    width: 200px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--cinnabar), transparent);
+    margin: 24px auto 0;
+  }
+
+  .header-sub {
+    font-family: 'Noto Sans SC', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.4em;
+    color: var(--bronze);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    font-weight: 500;
+  }
+
+  .header h1 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: 0.1em;
+    line-height: 1.3;
+  }
+
+  .header-desc {
+    margin-top: 16px;
+    font-size: 13px;
+    color: rgba(26,18,8,0.55);
+    letter-spacing: 0.05em;
+  }
+
+  /* Dynasty legend */
+  .legend {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 0 40px 40px;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: var(--ink);
+    opacity: 0.75;
+  }
+
+  .legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  /* Timeline container */
+  .timeline-wrapper {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 0 40px 80px;
+    position: relative;
+  }
+
+  /* Vertical spine */
+  .timeline-wrapper::before {
+    content: '';
+    position: absolute;
+    left: calc(40px + 140px);
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, transparent 0%, var(--line-color) 3%, var(--line-color) 97%, transparent 100%);
+  }
+
+  /* Dynasty section header */
+  .dynasty-header {
+    display: flex;
+    align-items: center;
+    margin: 48px 0 8px;
+    position: relative;
+  }
+
+  .dynasty-label {
+    width: 140px;
+    text-align: right;
+    padding-right: 24px;
+    flex-shrink: 0;
+  }
+
+  .dynasty-name {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+  }
+
+  .dynasty-years {
+    font-size: 10px;
+    color: rgba(26,18,8,0.45);
+    letter-spacing: 0.05em;
+    margin-top: 2px;
+  }
+
+  .dynasty-spine-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-left: -7px;
+    border: 3px solid var(--parchment);
+    box-shadow: 0 0 0 1px currentColor;
+    z-index: 2;
+    position: relative;
+  }
+
+  .dynasty-line {
+    flex: 1;
+    height: 1px;
+    margin-left: 16px;
+    opacity: 0.25;
+  }
+
+  .dynasty-event-label {
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 2px;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+    font-weight: 500;
+  }
+
+  /* Dynasties color scheme */
+  .han-xi     { --dc: #8b3a2a; }
+  .han-xi .dynasty-name { color: #8b3a2a; }
+  .han-xi .dynasty-spine-dot { color: #8b3a2a; background: #8b3a2a; }
+  .han-xi .dynasty-line { background: #8b3a2a; }
+  .han-xi .dynasty-event-label { background: rgba(139,58,42,0.1); color: #8b3a2a; }
+
+  .xin        { --dc: #4a3728; }
+  .xin .dynasty-name { color: #4a3728; }
+  .xin .dynasty-spine-dot { color: #4a3728; background: #4a3728; }
+  .xin .dynasty-line { background: #4a3728; }
+  .xin .dynasty-event-label { background: rgba(74,55,40,0.1); color: #4a3728; }
+
+  .han-dong   { --dc: #2d5a8e; }
+  .han-dong .dynasty-name { color: #2d5a8e; }
+  .han-dong .dynasty-spine-dot { color: #2d5a8e; background: #2d5a8e; }
+  .han-dong .dynasty-line { background: #2d5a8e; }
+  .han-dong .dynasty-event-label { background: rgba(45,90,142,0.1); color: #2d5a8e; }
+
+  .sanguo     { --dc: #6b4e1f; }
+  .sanguo .dynasty-name { color: #6b4e1f; }
+  .sanguo .dynasty-spine-dot { color: #6b4e1f; background: #6b4e1f; }
+  .sanguo .dynasty-line { background: #6b4e1f; }
+  .sanguo .dynasty-event-label { background: rgba(107,78,31,0.1); color: #6b4e1f; }
+
+  .jin        { --dc: #2d6a4f; }
+  .jin .dynasty-name { color: #2d6a4f; }
+  .jin .dynasty-spine-dot { color: #2d6a4f; background: #2d6a4f; }
+  .jin .dynasty-line { background: #2d6a4f; }
+  .jin .dynasty-event-label { background: rgba(45,106,79,0.1); color: #2d6a4f; }
+
+  .nanbei     { --dc: #6b3fa0; }
+  .nanbei .dynasty-name { color: #6b3fa0; }
+  .nanbei .dynasty-spine-dot { color: #6b3fa0; background: #6b3fa0; }
+  .nanbei .dynasty-line { background: #6b3fa0; }
+  .nanbei .dynasty-event-label { background: rgba(107,63,160,0.1); color: #6b3fa0; }
+
+  /* Lecture entry */
+  .lecture {
+    display: flex;
+    align-items: flex-start;
+    margin: 20px 0;
+    position: relative;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .lecture:nth-child(1) { animation-delay: 0.0s; }
+  .lecture:nth-child(2) { animation-delay: 0.04s; }
+  .lecture:nth-child(3) { animation-delay: 0.08s; }
+  .lecture:nth-child(4) { animation-delay: 0.12s; }
+  .lecture:nth-child(5) { animation-delay: 0.16s; }
+
+  .lecture-date {
+    width: 140px;
+    flex-shrink: 0;
+    text-align: right;
+    padding-right: 24px;
+    padding-top: 10px;
+  }
+
+  .lecture-year {
+    font-size: 12px;
+    font-weight: 600;
+    color: rgba(26,18,8,0.4);
+    letter-spacing: 0.05em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .lecture-pg {
+    font-size: 10px;
+    color: rgba(26,18,8,0.3);
+    margin-top: 2px;
+    letter-spacing: 0.03em;
+  }
+
+  /* Timeline node */
+  .lecture-node {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 13px;
+    margin-left: -5px;
+    border: 2px solid var(--parchment);
+    position: relative;
+    z-index: 2;
+    transition: transform 0.2s;
+  }
+
+  .lecture:hover .lecture-node {
+    transform: scale(1.4);
+  }
+
+  /* Card */
+  .lecture-card {
+    margin-left: 20px;
+    flex: 1;
+    background: rgba(255,255,255,0.55);
+    border: 1px solid rgba(26,18,8,0.1);
+    border-radius: 4px;
+    padding: 14px 18px;
+    transition: box-shadow 0.25s, transform 0.25s, background 0.25s;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .lecture-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    border-radius: 4px 0 0 4px;
+  }
+
+  .lecture:hover .lecture-card {
+    box-shadow: 0 4px 20px rgba(26,18,8,0.1);
+    transform: translateX(3px);
+    background: rgba(255,255,255,0.85);
+  }
+
+  .card-top {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .lecture-num {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    opacity: 0.45;
+    white-space: nowrap;
+  }
+
+  .lecture-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: var(--ink);
+    line-height: 1.4;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 10px;
+  }
+
+  .tag {
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 2px;
+    letter-spacing: 0.06em;
+    font-weight: 500;
+    white-space: nowrap;
+    border: 1px solid transparent;
+  }
+
+  /* Event milestone */
+  .milestone {
+    display: flex;
+    align-items: center;
+    margin: 10px 0 10px;
+    opacity: 0.65;
+  }
+
+  .milestone-spacer {
+    width: 140px;
+    flex-shrink: 0;
+  }
+
+  .milestone-diamond {
+    width: 8px;
+    height: 8px;
+    transform: rotate(45deg);
+    flex-shrink: 0;
+    margin-left: -3px;
+    z-index: 2;
+    position: relative;
+  }
+
+  .milestone-text {
+    margin-left: 16px;
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    font-style: italic;
+    color: rgba(26,18,8,0.5);
+    border-left: 2px dashed rgba(26,18,8,0.15);
+    padding-left: 10px;
+  }
+
+  /* Dynasty-specific node + card accent colors */
+  .d-hanxi .lecture-node { background: #8b3a2a; box-shadow: 0 0 0 3px rgba(139,58,42,0.15); }
+  .d-hanxi .lecture-card::before { background: #8b3a2a; }
+  .d-hanxi .tag { background: rgba(139,58,42,0.08); color: #8b3a2a; border-color: rgba(139,58,42,0.18); }
+
+  .d-xin .lecture-node { background: #4a3728; box-shadow: 0 0 0 3px rgba(74,55,40,0.15); }
+  .d-xin .lecture-card::before { background: #4a3728; }
+  .d-xin .tag { background: rgba(74,55,40,0.08); color: #4a3728; border-color: rgba(74,55,40,0.18); }
+
+  .d-handong .lecture-node { background: #2d5a8e; box-shadow: 0 0 0 3px rgba(45,90,142,0.15); }
+  .d-handong .lecture-card::before { background: #2d5a8e; }
+  .d-handong .tag { background: rgba(45,90,142,0.08); color: #2d5a8e; border-color: rgba(45,90,142,0.18); }
+
+  .d-sanguo .lecture-node { background: #6b4e1f; box-shadow: 0 0 0 3px rgba(107,78,31,0.15); }
+  .d-sanguo .lecture-card::before { background: #6b4e1f; }
+  .d-sanguo .tag { background: rgba(107,78,31,0.08); color: #6b4e1f; border-color: rgba(107,78,31,0.18); }
+
+  .d-jin .lecture-node { background: #2d6a4f; box-shadow: 0 0 0 3px rgba(45,106,79,0.15); }
+  .d-jin .lecture-card::before { background: #2d6a4f; }
+  .d-jin .tag { background: rgba(45,106,79,0.08); color: #2d6a4f; border-color: rgba(45,106,79,0.18); }
+
+  .d-nanbei .lecture-node { background: #6b3fa0; box-shadow: 0 0 0 3px rgba(107,63,160,0.15); }
+  .d-nanbei .lecture-card::before { background: #6b3fa0; }
+  .d-nanbei .tag { background: rgba(107,63,160,0.08); color: #6b3fa0; border-color: rgba(107,63,160,0.18); }
+
+  /* Milestone colors per dynasty */
+  .d-hanxi .milestone-diamond { background: #8b3a2a; }
+  .d-xin .milestone-diamond { background: #4a3728; }
+  .d-handong .milestone-diamond { background: #2d5a8e; }
+  .d-sanguo .milestone-diamond { background: #6b4e1f; }
+  .d-jin .milestone-diamond { background: #2d6a4f; }
+  .d-nanbei .milestone-diamond { background: #6b3fa0; }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 32px;
+    font-size: 11px;
+    color: rgba(26,18,8,0.3);
+    letter-spacing: 0.1em;
+    border-top: 1px solid rgba(26,18,8,0.08);
+  }
+
+  @media (max-width: 600px) {
+    .timeline-wrapper::before { left: calc(40px + 80px); }
+    .lecture-date, .dynasty-label, .milestone-spacer { width: 80px; }
+    .header { padding: 40px 20px 24px; }
+    .timeline-wrapper { padding: 0 20px 60px; }
+    .legend { padding: 0 20px 32px; }
+    .lecture-title { font-size: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<button class="print-btn" onclick="window.print()">🖨 打印 / 另存为 PDF</button>
+
+<div class="header">
+  <div class="header-sub">第二季讲义 · 41—70讲</div>
+  <h1>华夏史脉 · 汉至隋唐前夜</h1>
+  <div class="header-desc">公元前 202 年 — 公元 618 年 &nbsp;·&nbsp; 约 820 年历史跨度 &nbsp;·&nbsp; 30 讲</div>
+</div>
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:#8b3a2a"></div>西汉</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#4a3728"></div>新朝</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#2d5a8e"></div>东汉</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#6b4e1f"></div>三国</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#2d6a4f"></div>两晋</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#6b3fa0"></div>南北朝·隋</div>
+</div>
+
+<div class="timeline-wrapper">
+
+  <!-- ══════════════════ 西汉 ══════════════════ -->
+  <div class="dynasty-header han-xi">
+    <div class="dynasty-label">
+      <div class="dynasty-name">西 汉</div>
+      <div class="dynasty-years">206 BC — 9 AD</div>
+    </div>
+    <div class="dynasty-spine-dot"></div>
+    <div class="dynasty-line"></div>
+    <div class="dynasty-event-label">刘邦立汉 · 定都长安</div>
+  </div>
+
+  <div class="lecture d-hanxi">
+    <div class="lecture-date">
+      <div class="lecture-year">202 BC</div>
+      <div class="lecture-pg">P.1</div>
+    </div>
+    <div class="lecture-node"></div>
+    <div class="lecture-card">
+      <div class="card-top">
+        <span class="lecture-num">第 41 讲</span>
+        <span class="lecture-title">刘邦的"白"</span>
+      </div>
+      <div class="tags">
+        <span class="tag">布衣天子</span>
+        <span class="tag">楚汉争霸</span>
+        <span class="tag">白蛇神话</span>
+        <span class="tag">诛杀异姓王</span>
+        <span class="tag">白登之围</span>
+        <span class="tag">和亲政策</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="milestone d-hanxi">
+    <div class="milestone-spacer"></div>
+    <div class="milestone-diamond"></div>
+    <div class="milestone-text">200 BC · 白登之围，匈奴冒顿单于南下，汉高祖被困七日</div>
+  </div>
+
+  <div class="lecture d-hanxi">
+    <div class="lecture-date">
+      <div class="lecture-year">200 BC—</div>
+      <div class="lecture-pg">P.9</div>
+    </div>
+    <div class="lecture-node"></div>
+    <div class="lecture-card">
+      <div class="card-top">
+        <span class="lecture-num">第 42 讲</span>
+        <span class="lecture-title">匈 奴</span>
+      </div>
+      <div class="tags">
+        <span class="tag">游牧 vs 农耕</span>
+        <span class="tag">斯基泰对照</span>
+        <span class="tag">《史记》匈奴列传</span>
+        <span class="tag">博弈论与人性</span>
+        <span class="tag">囚徒困境</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="milestone d-hanxi">
+    <div class="milestone-spacer"></div>
+    <div class="milestone-diamond"></div>
+    <div class="milestone-text">180 BC · 文景之治开始，无为而治，休养生息四十年</div>
+  </div>
+
+  <div class="lecture d-hanxi">
+    <div class="lecture-date">
+      <div class="lecture-year">154 BC</div>
+      <div class="lecture-pg">P.18</div>
+    </div>
+    <div class="lecture-node"></div>
+    <div class="lecture-card">
+      <div class="card-top">
+        <span class="lecture-num">第 43 讲</span>
+        <span class="lecture-title">削藩与混沌</span>
+      </div>
+      <div class="tags">
+        <span class="tag">晁错削地</span>
+        <span class="tag">七国之乱</span>
+        <span class="tag">黄老无为</span>
+        <span class="tag">萧规曹随</span>
+        <span class="tag">中央集权</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="milestone d-hanxi">
+    <div class="milestone-spacer"></div>
+    <div class="milestone-diamond"></div>
+    <div class="milestone-text">141 BC · 汉武帝刘彻即位，在位53年，独尊儒术</div>
+  </div>
+
+  <div class="lecture d-hanxi">
+    <div class="lecture-date">
+      <div class="lecture-year">141—87 BC</div>
+      <div class="lecture-pg">P.33</div>
+    </div>
+    <div class="lecture-node"></div>
+    <div class="lecture-card">
+      <div class="card-top">
+        <span class="lecture-num">第 44 讲</span>
+        <span class="lecture-title">中华民族的玛土撒拉——汉武帝</span>
+      </div>
+      <div class="tags">
+        <span class="tag">汉匈战争</span>
+        <span class="tag">张骞通西域</span>
+        <span class="tag">独尊儒术</span>
+        <span class="tag">穷兵黩武</span>
+        <span class="tag">罪己诏</span>
+        <span class="tag">路易十四对照</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="lecture d-hanxi">
+    <div class="lecture-date">
+      <div class="lecture-year">91—74 BC</div>
+      <div class="lecture-pg">P.50</div>
+    </div>
+    <div class="lecture-node"></div>
+    <div class="lecture-card">
+      <div class="card-top">
+        <span class="lecture-num">第 45 讲</span>
+        <span class="lecture-title">刀剑之家</span>
+      </div>
+      <div class="tags">
+        <span class="tag">女性视角</span>
+        <span class="tag">汉武帝后宫</span>
+        <span class="tag">卫皇后·李夫人</span>
+        <span class="tag">家宅刀剑</span>
+        <span class="tag">《历代志》史观</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="lecture d-hanxi">
+    <div class="lecture-date">
+      <div class="lecture-year">33 BC</div>
+      <div class="lecture-pg">P.64</div>
+    </div>
+    <div class="lecture-node"></div>
+    <div class="lecture-card">
+      <div class="card-top">
+        <span class="lecture-num">第 46 讲</span>
+        <span class="lecture-title">昭君出塞</span>
+      </div>
+      <div class="tags">
+        <span class="tag">和亲外交</span>
+        <span class="tag">四大美人·落雁</span>
+        <span class="tag">呼韩邪单于</span>
+        <span class="tag">女性命运</span>
+        <span class="tag">宫廷政治</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════ 新朝 ══════════════════ -->
+  <div class="dynasty-header xin">
+    <div class="dynasty-label">
+      <div class="dynasty-name">新 朝</div>
+      <div class="dynasty-years">9 — 23 AD</div>
+    </div>
+    <div class="dynasty-spine-dot"></div>
+    <div class="dynasty-line"></div>
+    <div class="dynasty-event-label">王莽篡汉 · 托古改制</div>
+  </div>
+
+  <div class="lecture d-xin">
+    <div class="lecture-date">
+      <div class="lecture-year">9—23 AD</div>
+      <div class="lecture-pg">P.77</div>
+    </div>
+    <div class="lecture-node"></div>
+    <div class="lecture-card">
+      <div class="card-top">
+        <span class="lecture-num">第 47 讲</span>
+        <span class="lecture-title">王莽复古</span>
+      </div>
+      <div class="tags">
+        <span class="tag">外戚专权</span>
+        <span class="tag">儒家复古</span>
+        <span class="tag">激进改制</span>
+        <span class="tag">王政君</span>
+        <span class="tag">西王母崇拜</span>
+        <span class="tag">穿越者之名</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════ 东汉 ══════════════════ -->
+  <div class="dynasty-header han-dong">
+    <div class="dynasty-label">
+      <div class="dynasty-name">东 汉</div>
+      <div class="dynasty-years">25 — 220 AD</div>
+    </div>
+    <div class="dynasty-spine-dot"></div>
+    <div class="dynasty-line"></div>
+    <div class="dynasty-event-label">光武中兴 · 定都洛阳</div>
+  </div>
+
+  <div class="lecture d-handong">
+    <div class="lecture-date">
+      <div class="lecture-year">25—57 AD</div>
+      <div class="lecture-pg">P.96</div>
+    </div>
+    <div class="lecture-node"></div>
+    <div class="lecture-card">
+      <div class="card-top">
+        <span class="lecture-num">第 48 讲</span>
+        <span class="lecture-title">刘秀的秀</span>
+      </div>
+      <div class="tags">
+        <span class="tag">光武中兴</span>
+        <span class="tag">农民起义</span>
+        <span class="tag">绿林赤眉</span>
+        <span class="tag">谶纬之术</span>
+        <span class="tag">罢州兵</span>
+        <span class="tag">武德衰落</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="milestone d-handong">
+    <div class="milestone-spacer"></div>
+    <div class="milestone-diamond"></div>
+    <div class="milestone-text">67 AD · 汉明帝白马寺，佛教正式传入中国；同年保罗在罗马</div>
+  </div>
+
+  <div class="lecture d-handong">
+    <div class="lecture-date">
+      <div class="lecture-year">67 AD</div>
+      <div class="lecture-pg">P.112</div>
+    </div>
+    <div class="lecture-node"></div>
+    <div class="lecture-card">
+      <div class="card-top">
+        <span class="lecture-num">第 49 讲</span>
+        <span class="lecture-title">西方的圣人</span>
+      </div>
+      <div class="tags">
+        <span class="tag">保罗传道</span>
+        <span class="tag">佛教入华</span>
+        <span class="tag">白马寺</span>
+        <span class="tag">汉明帝</span>
+        <span class="tag">东西方同步</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="lecture d-handong">
+    <div class="lecture-date">
+      <div class="lecture-year">67—200 AD</div>
+      <div class="lecture-pg">P.123</div>
+    </div>
+    <div class="lecture-node"></div>
+    <div class="lecture-card">
+      <div class="card-top">
+        <span class="lecture-num">第 50 讲</span>
+        <span class="lecture-title">佛教的影响</span>
+      </div>
+      <div class="tags">
+        <span class="tag">宗教与国家竞争</span>
+        <span class="tag">信仰身份认同</span>
+        <span class="tag">早期基督徒入教</span>
+        <span class="tag">罗马帝国与教会</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="lecture d-handong">
+    <div class="lecture-date">
+      <div class="lecture-year">73—102 AD</div>
+      <div class="lecture-pg">P.133</div>
+    </div>
+    <div class="lecture-node"></div>
+    <div class="lecture-card">
+      <div class="card-top">
+        <span class="lecture-num">第 51 讲</span>
+        <span class="lecture-title">纵横西域的托马斯·班</span>
+      </div>
+      <div class="tags">
+        <span class="tag">班超出使西域</span>
+        <span class="tag">投笔从戎</span>
+        <span class="tag">代理人战争</span>
+        <span class="tag">单一史料困境</span>
+        <span class="tag">诺门罕对照</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="lecture d-handong">
+    <div class="lecture-date">
+      <div class="lecture-year">132 AD</div>
+      <div class="lecture-pg">P.149</div>
+    </div>
+    <div class="lecture-node"></div>
+    <div class="lecture-card">
+      <div class="card-top">
+        <span class="lecture-num">第 52 讲</span>
+        <span class="lecture-title">地动仪的失传</span>
+      </div>
+      <div class="tags">
+        <span class="tag">张衡</span>
+        <span class="tag">科技与政治</span>
+        <span class="tag">历史失传之谜</span>
+        <span class="tag">有闲才有创造</span>
+        <span class="tag">史料批判</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="lecture d-handong">
+    <div class="lecture-date">
+      <div class="lecture-year">通论</div>
+      <div class="lecture-pg">P.159</div>
+    </div>
+    <div class="lecture-node"></div>
+    <div class="lecture-card">
+      <div class="card-top">
+        <span class="lecture-num">第 53 讲</span>
+        <span class="lecture-title">科学的诞生</span>
+      </div>
+      <div class="tags">
+        <span class="tag">李约瑟问题</span>
+        <span class="tag">四大发明辨析</span>
+        <span class="tag">希腊火</span>
+        <span class="tag">西方科学起源</span>
+        <span class="tag">中西比较</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="lecture d-handong">
+    <div class="lecture-date">
+      <div class="lecture-year">100—184 AD</div>
+      <div class="lecture-pg">P.169</div>
+    </div>
+    <div class="lecture-node"></div>
+    <div class="lecture-card">
+      <div class="card-top">
+        <span class="lecture-num">第 54 讲</span>
+        <span class="lecture-title">外戚、宦官与名士</span>
+      </div>
+      <div class="tags">
+        <span class="tag">东汉衰落机制</span>
+        <span class="tag">宦官干政</span>
+        <span class="tag">武德败落</span>
+        <span class="tag">士族兴起</span>
+        <span class="tag">三国序幕</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="milestone d-handong">
+    <div class="milestone-spacer"></div>
+    <div class="milestone-diamond"></div>
+    <div class="milestone-text">184 AD · 黄巾起义，张角太平道举事，东汉走向终结</div>
+  </div>
+
+  <div class="lecture d-handong">
+    <div class="lecture-date">
+      <div class="lecture-year">184 AD—</div>
+      <div class="lecture-pg">P.180</div>
+    </div>
+    <div class="lecture-node"></div>
+    <div class="lecture-card">
+      <div class="card-top">
+        <span class="lecture-num">第 55 讲</span>
+        <span class="lecture-title">战国传承与远古三分</span>
+      </div>
+      <div class="tags">
+        <span class="tag">黄巾起义</span>
+        <span class="tag">道教太平道</span>
+        <span class="tag">军阀割据</span>
+        <span class="tag">豪族兼并</span>
+        <span class="tag">三国雏形</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════ 三国 ══════════════════ -->
+  <div class="dynasty-header sanguo">
+    <div class="dynasty-label">
+      <div class="dynasty-name">三 国</div>
+      <div class="dynasty-years">220 — 280 AD</div>
+    </div>
+    <div class="dynasty-spine-dot"></div>
+    <div class="dynasty-line"></div>
+    <div class="dynasty-event-label">魏蜀吴鼎立 · 英雄并起</div>
+  </div>
+
+  <div class="lecture d-sanguo">
+    <div class="lecture-date">
+      <div class="lecture-year">200 AD</div>
+      <div class="lecture-pg">P.190</div>
+    </div>
+    <div class="lecture-node"></div>
+    <div class="lecture-card">
+      <div class="card-top">
+        <span class="lecture-num">第 56 讲</span>
+        <span class="lecture-title">天下英雄谁敌手</span>
+      </div>
+      <div class="tags">
+        <span class="tag">曹操·刘备·孙权</span>
+        <span class="tag">群雄割据格局</span>
+        <span class="tag">尊刘贬曹辨析</span>
+        <span class="tag">诸侯地理分布</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="lecture d-sanguo">
+    <div class="lecture-date">
+      <div class="lecture-year">200—228 AD</div>
+      <div class="lecture-pg">P.204</div>
+    </div>
+    <div class="lecture-node"></div>
+    <div class="lecture-card">
+      <div class="card-top">
+        <span class="lecture-num">第 57 讲</span>
+        <span class="lecture-title">三国三大战役</span>
+      </div>
+      <div class="tags">
+        <span class="tag">官渡之战</span>
+        <span class="tag">赤壁之战</span>
+        <span class="tag">夷陵之战</span>
+        <span class="tag">以少胜多</span>
+        <span class="tag">三国格局定型</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="milestone d-sanguo">
+    <div class="milestone-spacer"></div>
+    <div class="milestone-diamond"></div>
+    <div class="milestone-text">219 AD · 关羽败走麦城，被孙权所杀，神化之路由此开启</div>
+  </div>
+
+  <div class="lecture d-sanguo">
+    <div class="lecture-date">
+      <div class="lecture-year">219 AD—</div>
+      <div class="lecture-pg">P.213</div>
+    </div>
+    <div class="lecture-node"></div>
+    <div class="lecture-card">
+      <div class="card-top">
+        <span class="lecture-num">第 58 讲</span>
+        <span class="lecture-title">关羽登仙之路</span>
+      </div>
+      <div class="tags">
+        <span class="tag">侯→王→帝→圣→天</span>
+        <span class="tag">三教共奉关公</span>
+        <span class="tag">武圣信仰</span>
+        <span class="tag">民间神化机制</span>
+        <span class="tag">关帝庙文化</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="lecture d-sanguo">
+    <div class="lecture-date">
+      <div class="lecture-year">221—234 AD</div>
+      <div class="lecture-pg">P.228</div>
+    </div>
+    <div class="lecture-node"></div>
+    <div class="lecture-card">
+      <div class="card-top">
+        <span class="lecture-num">第 59 讲</span>
+        <span class="lecture-title">漫谈诸葛亮</span>
+      </div>
+      <div class="tags">
+        <span class="tag">理想主义者</span>
+        <span class="tag">管仲·乐毅崇拜</span>
+        <span class="tag">鞠躬尽瘁</span>
+        <span class="tag">历史文学的力量</span>
+        <span class="tag">亚历山大对照</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="lecture d-sanguo">
+    <div class="lecture-date">
+      <div class="lecture-year">220s AD</div>
+      <div class="lecture-pg">P.241</div>
+    </div>
+    <div class="lecture-node"></div>
+    <div class="lecture-card">
+      <div class="card-top">
+        <span class="lecture-num">第 60 讲</span>
+        <span class="lecture-title">建安风骨及其它</span>
+      </div>
+      <div class="tags">
+        <span class="tag">三曹诗歌</span>
+        <span class="tag">建安文学</span>
+        <span class="tag">鼓吹曲·主旋律</span>
+        <span class="tag">曹操的文学成就</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="lecture d-sanguo">
+    <div class="lecture-date">
+      <div class="lecture-year">230s AD</div>
+      <div class="lecture-pg">P.251</div>
+    </div>
+    <div class="lecture-node"></div>
+    <div class="lecture-card">
+      <div class="card-top">
+        <span class="lecture-num">第 61 讲</span>
+        <span class="lecture-title">三国儒道佛与赤乌十字架考</span>
+      </div>
+      <div class="tags">
+        <span class="tag">郑玄与儒学</span>
+        <span class="tag">古文今文之争</span>
+        <span class="tag">佛道兴盛</span>
+        <span class="tag">赤乌铁十字架</span>
+        <span class="tag">史料分析方法</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════ 两晋 ══════════════════ -->
+  <div class="dynasty-header jin">
+    <div class="dynasty-label">
+      <div class="dynasty-name">两 晋</div>
+      <div class="dynasty-years">265 — 420 AD</div>
+    </div>
+    <div class="dynasty-spine-dot"></div>
+    <div class="dynasty-line"></div>
+    <div class="dynasty-event-label">三家归晋 · 衣冠南渡</div>
+  </div>
+
+  <div class="lecture d-jin">
+    <div class="lecture-date">
+      <div class="lecture-year">280 AD</div>
+      <div class="lecture-pg">P.262</div>
+    </div>
+    <div class="lecture-node"></div>
+    <div class="lecture-card">
+      <div class="card-top">
+        <span class="lecture-num">第 62 讲</span>
+        <span class="lecture-title">三家归晋</span>
+      </div>
+      <div class="tags">
+        <span class="tag">司马篡位</span>
+        <span class="tag">得国不正</span>
+        <span class="tag">文明余晖</span>
+        <span class="tag">礼崩乐坏</span>
+        <span class="tag">第一次总崩溃</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="milestone d-jin">
+    <div class="milestone-spacer"></div>
+    <div class="milestone-diamond"></div>
+    <div class="milestone-text">304 AD · 五胡乱华开始，北方汉人大规模南渡</div>
+  </div>
+
+  <div class="lecture d-jin">
+    <div class="lecture-date">
+      <div class="lecture-year">304—439 AD</div>
+      <div class="lecture-pg">P.276</div>
+    </div>
+    <div class="lecture-node"></div>
+    <div class="lecture-card">
+      <div class="card-top">
+        <span class="lecture-num">第 63 讲</span>
+        <span class="lecture-title">华夏的崩溃与融合</span>
+      </div>
+      <div class="tags">
+        <span class="tag">五胡乱华</span>
+        <span class="tag">民族大融合</span>
+        <span class="tag">魏晋南北朝约380年</span>
+        <span class="tag">南北对峙</span>
+        <span class="tag">汉族本位辨析</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════ 南北朝·隋 ══════════════════ -->
+  <div class="dynasty-header nanbei">
+    <div class="dynasty-label">
+      <div class="dynasty-name">南北朝</div>
+      <div class="dynasty-years">420 — 589 AD</div>
+    </div>
+    <div class="dynasty-spine-dot"></div>
+    <div class="dynasty-line"></div>
+    <div class="dynasty-event-label">南北分立 · 鲜卑汉化 · 隋统一</div>
+  </div>
+
+  <div class="lecture d-nanbei">
+    <div class="lecture-date">
+      <div class="lecture-year">386—534 AD</div>
+      <div class="lecture-pg">P.290</div>
+    </div>
+    <div class="lecture-node"></div>
+    <div class="lecture-card">
+      <div class="card-top">
+        <span class="lecture-num">第 64 讲</span>
+        <span class="lecture-title">参合鲜卑</span>
+      </div>
+      <div class="tags">
+        <span class="tag">鲜卑民族起源</span>
+        <span class="tag">北魏建立</span>
+        <span class="tag">大兴安岭鲜卑山</span>
+        <span class="tag">游牧民族更替</span>
+        <span class="tag">西伯利亚词源</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="lecture d-nanbei">
+    <div class="lecture-date">
+      <div class="lecture-year">317—589 AD</div>
+      <div class="lecture-pg">P.306</div>
+    </div>
+    <div class="lecture-node"></div>
+    <div class="lecture-card">
+      <div class="card-top">
+        <span class="lecture-num">第 65 讲</span>
+        <span class="lecture-title">烟雨江南</span>
+      </div>
+      <div class="tags">
+        <span class="tag">东晋南朝</span>
+        <span class="tag">王导外交</span>
+        <span class="tag">贵族制社会</span>
+        <span class="tag">侨姓vs土著士族</span>
+        <span class="tag">台湾49年对照</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="lecture d-nanbei">
+    <div class="lecture-date">
+      <div class="lecture-year">220—420 AD</div>
+      <div class="lecture-pg">P.319</div>
+    </div>
+    <div class="lecture-node"></div>
+    <div class="lecture-card">
+      <div class="card-top">
+        <span class="lecture-num">第 66 讲</span>
+        <span class="lecture-title">魏晋风骨</span>
+      </div>
+      <div class="tags">
+        <span class="tag">《世说新语》</span>
+        <span class="tag">九品中正制</span>
+        <span class="tag">三教汇流</span>
+        <span class="tag">文采风流时代</span>
+        <span class="tag">名士品格</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="lecture d-nanbei">
+    <div class="lecture-date">
+      <div class="lecture-year">（同上）</div>
+      <div class="lecture-pg">P.335</div>
+    </div>
+    <div class="lecture-node"></div>
+    <div class="lecture-card">
+      <div class="card-top">
+        <span class="lecture-num">第 67 讲</span>
+        <span class="lecture-title">魏晋风流</span>
+      </div>
+      <div class="tags">
+        <span class="tag">《世说新语》品级分类</span>
+        <span class="tag">天伦人伦</span>
+        <span class="tag">人与自然</span>
+        <span class="tag">支道林放鹤</span>
+        <span class="tag">母猿断肠</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="lecture d-nanbei">
+    <div class="lecture-date">
+      <div class="lecture-year">（同上）</div>
+      <div class="lecture-pg">P.348</div>
+    </div>
+    <div class="lecture-node"></div>
+    <div class="lecture-card">
+      <div class="card-top">
+        <span class="lecture-num">第 68 讲</span>
+        <span class="lecture-title">魏晋风情</span>
+      </div>
+      <div class="tags">
+        <span class="tag">幽默与文明衰落</span>
+        <span class="tag">反讽·段子·互怼</span>
+        <span class="tag">英式幽默对照</span>
+        <span class="tag">言不由衷的政治</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="lecture d-nanbei">
+    <div class="lecture-date">
+      <div class="lecture-year">~580 AD</div>
+      <div class="lecture-pg">P.361</div>
+    </div>
+    <div class="lecture-node"></div>
+    <div class="lecture-card">
+      <div class="card-top">
+        <span class="lecture-num">第 69 讲</span>
+        <span class="lecture-title">颜氏家训</span>
+      </div>
+      <div class="tags">
+        <span class="tag">颜之推</span>
+        <span class="tag">三为亡国之人</span>
+        <span class="tag">家庭教育理论</span>
+        <span class="tag">儒佛融合</span>
+        <span class="tag">乱世家风传承</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="milestone d-nanbei">
+    <div class="milestone-spacer"></div>
+    <div class="milestone-diamond"></div>
+    <div class="milestone-text">581 AD · 隋文帝杨坚建隋，589年统一南北，结束近400年分裂</div>
+  </div>
+
+  <div class="lecture d-nanbei">
+    <div class="lecture-date">
+      <div class="lecture-year">581—618 AD</div>
+      <div class="lecture-pg">P.377</div>
+    </div>
+    <div class="lecture-node"></div>
+    <div class="lecture-card">
+      <div class="card-top">
+        <span class="lecture-num">第 70 讲</span>
+        <span class="lecture-title">隋唐简史</span>
+      </div>
+      <div class="tags">
+        <span class="tag">北魏汉化分裂</span>
+        <span class="tag">武川镇军人</span>
+        <span class="tag">北周·北齐对峙</span>
+        <span class="tag">隋统一全国</span>
+        <span class="tag">第三季预告</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">第二季 · 共 30 讲 · 跨度约 820 年 · 公元前 202 年 — 公元 618 年</div>
+
+</body>
+</html>
